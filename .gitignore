@@ -1,0 +1,41 @@
+
+$files = @(
+    "README.md",
+    ".gitignore",
+    ".env.example",
+    "requirements-dev.txt",
+    "Makefile",
+    "LICENSE",
+
+    "app/frontend/app.py",
+    "app/frontend/api_client.py",
+    "app/frontend/requirements.txt",
+
+    "app/backend/main.py",
+    "app/backend/requirements.txt",
+
+    "app/ai_service/main.py",
+    "app/ai_service/requirements.txt",
+
+    "docker/docker-compose.yml",
+
+    "k8s/namespace.yaml",
+
+    "scripts/setup.ps1",
+    "scripts/train.ps1",
+    "scripts/build.ps1",
+    "scripts/deploy.ps1",
+
+    "docs/architecture.md",
+    "docs/api.md",
+    "docs/development.md",
+    "docs/deployment.md"
+)
+
+foreach ($file in $files) {
+    if (!(Test-Path $file)) {
+        New-Item -ItemType File -Force -Path $file | Out-Null
+    }
+}
+
+Write-Host "File utama berhasil dibuat!" -ForegroundColor Green
