@@ -1,0 +1,17 @@
+﻿services:
+  backend:
+    build:
+      context: ../app/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      AI_SERVICE_URL: "http://ai_service:8001"
+      AI_SERVICE_TIMEOUT: "10"
+    networks:
+      - spamguard-network
+    restart: unless-stopped
+
+networks:
+  spamguard-network:
+    driver: bridge

@@ -1,0 +1,35 @@
+{
+    "model_name": "SpamGuard",
+    "algorithm": "Multinomial Naive Bayes",
+    "vectorizer": "TF-IDF",
+    "classes": [
+        "non_spam",
+        "spam"
+    ],
+    "original_label_mapping": {
+        "0": "non_spam",
+        "1": "spam",
+        "2": "spam"
+    },
+    "dataset_rows_original": 1143,
+    "dataset_rows_used": 1142,
+    "train_rows": 913,
+    "test_rows": 229,
+    "random_state": 42,
+    "test_size": 0.2,
+    "tfidf_config": {
+        "ngram_range": [
+            1,
+            2
+        ],
+        "min_df": 1,
+        "max_df": 1.0,
+        "sublinear_tf": true,
+        "strip_accents": null
+    },
+    "naive_bayes_config": {
+        "alpha": 1.0
+    },
+    "normalization_dictionary_entries": 3720,
+    "created_at_utc": "2026-12-16T09:04:51.092723+00:00"
+}
