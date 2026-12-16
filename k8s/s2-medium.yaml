@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spamguard
+  labels:
+    app: spamguard
+    scenario: s2-medium
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spamguard
+  template:
+    metadata:
+      labels:
+        app: spamguard
+        scenario: s2-medium
+    spec:
+      containers:
+      - name: spamguard
+        image: spamguard:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
