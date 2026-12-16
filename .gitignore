@@ -1,41 +1,24 @@
+# Python virtual environment
+.venv/
+venv/
 
-$files = @(
-    "README.md",
-    ".gitignore",
-    ".env.example",
-    "requirements-dev.txt",
-    "Makefile",
-    "LICENSE",
+# Python cache
+__pycache__/
+*.py[cod]
 
-    "app/frontend/app.py",
-    "app/frontend/api_client.py",
-    "app/frontend/requirements.txt",
+# Pytest
+.pytest_cache/
 
-    "app/backend/main.py",
-    "app/backend/requirements.txt",
+# Environment secrets
+.env
+.env.*
 
-    "app/ai_service/main.py",
-    "app/ai_service/requirements.txt",
+# Keep example environment configuration
+!.env.example
 
-    "docker/docker-compose.yml",
+# IDE
+.vscode/
 
-    "k8s/namespace.yaml",
-
-    "scripts/setup.ps1",
-    "scripts/train.ps1",
-    "scripts/build.ps1",
-    "scripts/deploy.ps1",
-
-    "docs/architecture.md",
-    "docs/api.md",
-    "docs/development.md",
-    "docs/deployment.md"
-)
-
-foreach ($file in $files) {
-    if (!(Test-Path $file)) {
-        New-Item -ItemType File -Force -Path $file | Out-Null
-    }
-}
-
-Write-Host "File utama berhasil dibuat!" -ForegroundColor Green
+# Operating system
+.DS_Store
+Thumbs.db

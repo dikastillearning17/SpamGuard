@@ -1,0 +1,5 @@
+- Backend menggunakan FastAPI.
+- Backend menerima input teks SMS dari Frontend.
+- Backend meneruskan permintaan klasifikasi ke AI Model Service.
+- AI Model Service memproses teks menggunakan model yang disiapkan Anggota 1.
+- Backend mengembalikan hasil klasifikasi ke Frontend.
