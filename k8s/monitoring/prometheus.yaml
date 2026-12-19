@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: prometheus, namespace: spamguard}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: spamguard-prometheus}
+rules:
+  - apiGroups: [""]
+    resources: [nodes, nodes/metrics, nodes/proxy]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: spamguard-prometheus}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: spamguard-prometheus}
+subjects: [{kind: ServiceAccount, name: prometheus, namespace: spamguard}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: spamguard}
+spec:
+  selector: {matchLabels: {app: prometheus}}
+  template:
+    metadata: {labels: {app: prometheus}}
+    spec:
+      serviceAccountName: prometheus
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.5.0
+          volumeMounts: [{name: c, mountPath: /etc/prometheus}]
+      volumes: [{name: c, configMap: {name: prometheus-config}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus, namespace: spamguard}
+spec:
+  selector: {app: prometheus}
+  ports: [{port: 9090}]

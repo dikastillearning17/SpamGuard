@@ -1,0 +1,7 @@
+-r app/model_service/requirements.txt
+-r app/backend/requirements.txt
+-r app/frontend/requirements.txt
+pandas==2.3.3
+mlflow==3.4.0
+locust
+sqlalchemy==2.0.43

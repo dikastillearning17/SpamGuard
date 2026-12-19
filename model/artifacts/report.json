@@ -1,0 +1,29 @@
+{
+  "rows_raw": 1143,
+  "rows_used": 1142,
+  "train": 913,
+  "test": 229,
+  "test_text_also_in_train": 1,
+  "classes": {
+    "Spam": 574,
+    "Ham": 568
+  },
+  "metrics": {
+    "accuracy": 0.9519650655021834,
+    "precision_spam": 0.9126984126984127,
+    "recall_spam": 1.0,
+    "f1_spam": 0.9543568464730291,
+    "cv_f1_mean": 0.9528091713447813,
+    "cv_f1_std": 0.005446661235168991
+  },
+  "confusion_matrix_[Ham,Spam]": [
+    [
+      103,
+      11
+    ],
+    [
+      0,
+      115
+    ]
+  ]
+}
